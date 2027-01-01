@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Clínica da Mulher</title>
+    <style>
+        body { font-family: sans-serif; background: #f7f4f4; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        form { background: white; padding: 24px; border-radius: 10px; width: 320px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #f85874; font-size: 24px; }
+        input { padding: 10px; }
+        button { background: #f88da0; color: white; border: none; padding: 10px; cursor: pointer; }
+        .erro { color: #c0392b; }
+        a { color: #555; }
+    </style>
+</head>
+<body>
+    <form method="POST" action="{{ url_for('admin') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <h1>Área admin</h1>
+        {% if erro %}
+        <p class="erro">{{ erro }}</p>
+        {% endif %}
+        <input name="usuario" type="text" placeholder="Usuário admin" required>
+        <input name="senha" type="password" placeholder="Senha admin" required>
+        <button type="submit">Entrar</button>
+        <a href="{{ url_for('home') }}">Voltar ao site</a>
+    </form>
+</body>
+</html>

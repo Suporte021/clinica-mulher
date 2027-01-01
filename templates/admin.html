@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários - Admin</title>
+    <style>
+        body { font-family: sans-serif; background: #f7f4f4; margin: 0; }
+        header { background: #fec2cd; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+        h1 { margin: 0; color: white; }
+        main { max-width: 800px; margin: 24px auto; background: white; padding: 20px; border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+        button { background: white; color: #fa899d; border: none; padding: 6px 10px; border-radius: 5px; cursor: pointer; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Usuários cadastrados</h1>
+        <form method="POST" action="{{ url_for('admin_sair') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">Sair</button>
+        </form>
+    </header>
+    <main>
+        {% if usuarios %}
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Email</th></tr>
+            </thead>
+            <tbody>
+                {% for usuario in usuarios %}
+                <tr>
+                    <td>{{ usuario.id }}</td>
+                    <td>{{ usuario.username }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Nenhum usuário cadastrado ainda.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

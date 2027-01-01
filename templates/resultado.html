@@ -149,6 +149,10 @@ footer{
 <header>
     <div class="user">
         <i class="fa fa-user"></i> {{usuario}}
+        <form method="POST" action="{{ url_for('sair') }}" style="display:inline; margin-left:12px;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" style="background:white; color:#fa899d; border:none; padding:6px 10px; border-radius:5px; cursor:pointer; font-weight:600;">Sair</button>
+        </form>
     </div>
     <h1>MedDoc</h1>
 </header>
