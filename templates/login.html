@@ -131,10 +131,14 @@ a:hover {
     <div class="box-img">
         <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" alt="login">
     </div>
-    <form method="POST" action="/resultado">
+    <form method="POST" action="{{ url_for('login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="box-h1">
             <h1>Login</h1>
         </div>
+        {% if erro %}
+        <p style="color:#c0392b; width:85%; text-align:center;">{{ erro }}</p>
+        {% endif %}
         <div class="group-inputs">
             <i class="fa-solid fa-envelope"></i>
             <input class="input-style" name="usuario" type="email" placeholder="Email" required>
@@ -146,7 +150,8 @@ a:hover {
             <input class="input-style" name="senha" type="password" placeholder="Senha" required>
         </div>
         
-        <input class="input-buttom" type="submit">
+        <input class="input-buttom" type="submit" value="Entrar">
+        <a href="{{ url_for('cadastro') }}">Criar conta</a>
         <a href="{{url_for('home')}}">Voltar</a>
     </form>
 </div>
